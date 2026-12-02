@@ -1,0 +1,154 @@
+Prompt 0 — Convert the repo
+Convert this Vite + React Router + JSX app into a Next.js 15.0.3 App Router + TypeScript + Tailwind CSS 3.4 project so it can later merge with a Next.js app. Match that app’s layout: app/, components/, lib/, public/.
+
+Keep the existing route list, but move pages to app/**/page.tsx. Do not implement sign-in, sign-up, or any logged-in product. Delete the local sign-in and sign-up pages. Every “Get started” control links to /signup and every “Log in” control links to /login.
+
+Do not copy text, images, logos, or motion from clickup.com. Do not import reference-pages.json, legal-content.json, comparisons.json, or details.json. Replace trademarked logos with a plain wordmark “Northstar”. Write original copy. Use CSS transitions instead of Framer Motion.
+
+Ship only: root layout, a temporary home page, a not-found page, /build-progress, and TypeScript path aliases. Dev script is `next dev -p 47219 -H 0.0.0.0`. Never use port 3000, 5173, or 8080. Do not add a database or auth.
+
+LOOP: Mark prompt 0 in progress on /build-progress. Repeat the checks until all pass, then mark prompt 0 done and exit. Checks: typecheck passes; http://127.0.0.1:47219/ and http://127.0.0.1:47219/build-progress return 200; the progress page lists prompts 0–17 with prompt 0 as done; the server is not on port 3000.
+Prompt 1 — Header, footer, shared sections
+Build the marketing chrome for the Next.js app. Use this information architecture so later routes match. Original copy only. No scraped assets.
+
+Top nav: Intelligence, Product, Solutions, Learn, Pricing. Buttons: Log in (/login), Get started (/signup).
+Intelligence links: /brain, /brain/agents, /brain/artifacts, /brain/skills, /brain/cloud-agents, /brain/ambient-agents, /brain/subagents, /brain/workflows, /brain/browser-automation, /brain/custom-apps, /brain/max, /brain/ai-notetaker, /brain/voice, /brain/context-engine, /brain/enterprise-search, /brain/projects, /brain/creative-studio, /solutions/process-miner.
+Product links: /features/tasks, /features/dashboards, /features/kanban-board, /features/gantt-chart-view, /features/views, /features/goals, /features/sprints, /features/chat, /features/sync-up, /features/inbox, /features/clips, /features/docs, /features/sheets, /features/notepad, /features/whiteboards, /features/mind-maps, /features/knowledge-management, /features/forms, /features/calendar, /features/scheduling, /features/automations, /features/project-time-tracking, /features, /integrations, /download, /on-demand-demo.
+Solutions links: /teams, /teams/project-management, /teams/software, /teams/operations, /teams/it-pmo, /teams/marketing, /teams/human-resources, /teams/sales, /plans/enterprise, /teams/startup, /companies/small-business-suite, /teams/non-profit, /teams/health, /teams/education, /teams/creative-agencies, /teams/construction, /industries, /ai-solutions/certified-agents.
+Learn links: /videos, /webinars, /blog, /customers, /resources/guides, /partners, /professional-services, /support-services, /on-demand-demo.
+Footer also links compare, about, careers, press, brand, research, reviews, events, community, import, templates, security, and contact/contact-sales.
+
+Desktop mega-menus and a mobile drawer. Sticky header. Shared sections: PageHero, LogoRow, FeatureGrid, TestimonialRow, FaqList, BottomCta. Every menu item is a real link. Keep the dev server on port 47219.
+
+LOOP: Mark prompt 1 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: typecheck passes; / returns 200 on port 47219; the header opens on desktop and in a 390px drawer; every nav href exists in the progress route list; no horizontal overflow at 1440 and 390.
+Prompt 2 — Home
+Replace the placeholder home page at / with a full original marketing homepage for a work platform named Northstar. Sections, in order: announcement bar, hero with a product mock built in HTML/CSS (not a screenshot of another product), logo row, four product pillars linking to tasks, chat, docs, and /brain, a tabbed “everything in one place” panel, an AI agents band linking to /brain/agents, three customer story cards linking to /customers, a feature-icon wall linking into /features, a security strip linking to /security, and BottomCta.
+
+Original copy and original mock UI. Desktop and 390px. Log in goes to /login, get started goes to /signup. Do not touch header/footer except to pass the current path. Stay on port 47219.
+
+LOOP: Mark prompt 2 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: / returns 200; the hero, four pillars, tabbed panel, agents band, three story cards, feature wall, and closing call to action are all visible at 1440 and 390 with no horizontal overflow; copy and the product mock are original.
+
+Prompt 3 — Pricing, FAQ, demo, contact
+Add these original pages. Reuse PageHero, FaqList, and BottomCta.
+
+/pricing — monthly/yearly toggle, five plans (Free, Core, Business, Enterprise, Max) with original prices and a feature comparison table. Calculator is optional and client-side only.
+/faqs — grouped questions: product, pricing, security, AI. Original answers.
+/on-demand-demo — form (name, work email, company size, team) that stores nothing; show a success state. No backend.
+/contact/contact-sales — same form pattern, different fields (phone optional, message).
+
+No auth. Original pricing table. Both forms must be usable on a phone. Stay on port 47219.
+
+LOOP: Mark prompt 3 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: /pricing, /faqs, /on-demand-demo, and /contact/contact-sales each return 200; the yearly toggle changes the prices; both forms show a success state; no overflow at 1440 or 390.
+Prompt 4 — Feature hub and 22 product pages
+Build /features as a directory grouped into Projects, Communication, Knowledge, and Time. Then give each slug its own page, not one generic template with a heading list:
+
+Projects: tasks, dashboards, kanban-board, gantt-chart-view, views, goals, sprints.
+Communication: chat, sync-up, inbox, clips.
+Knowledge: docs, sheets, notepad, whiteboards, mind-maps, knowledge-management, forms.
+Time: calendar, scheduling, automations, project-time-tracking.
+
+Each page: unique hero, three capability blocks, a short “replaces” list in original product language, FAQ, and BottomCta. Data can live in lib/features.ts. Original copy only. Link related features to each other. Stay on port 47219.
+
+LOOP: Mark prompt 4 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: /features and all 22 slugs return 200; each designed page has its own hero and three blocks; no overflow at 1440 or 390 on /features and on /features/tasks, /features/chat, /features/docs, and /features/automations.
+Prompt 5 — Remaining feature catalog
+Extend /features with lib/feature-catalog.ts for the smaller capabilities. Include at least: custom fields, custom statuses, tags, priorities, dependencies, milestones, checklists, reminders, proofs, portfolios, time estimates, timesheets, guests, permissions, authentication, single sign-on, templates, integrations, connected search, api, emails, reporting, everything view, wikis, spreadsheets.
+
+/features/[slug] renders catalog entries that are not one of the 22 designed pages. Each entry has a real H1, two paragraphs, a bullet list, and a link back to the parent feature. Add them to the /features directory. Original descriptions. Do not scrape a feature index. Stay on port 47219.
+
+LOOP: Mark prompt 5 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: every catalog slug returns 200; /features lists them; a sample of four catalog pages has an H1 and two paragraphs; the 22 designed pages from prompt 4 still return 200.
+Prompt 6 — Brain and agents
+Build an original AI section.
+
+/brain — hub with four groups: platform, agents, apps, knowledge.
+Unique pages: /brain/agents, /brain/artifacts, /brain/skills, /brain/ambient-agents, /brain/max, /brain/ai-notetaker, /brain/enterprise-search.
+Simpler pages from the same BrainLayout: /brain/cloud-agents, /brain/subagents, /brain/workflows, /brain/browser-automation, /brain/custom-apps, /brain/voice, /brain/context-engine, /brain/projects, /brain/creative-studio.
+/brain/compare — original comparison of the in-product assistant vs a general chatbot. No competitor trademarks in the title.
+
+Dark header treatment is fine inside this section. Original diagrams in CSS. No third-party model logos. Stay on port 47219.
+
+LOOP: Mark prompt 6 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: every /brain route named above returns 200; /brain shows four groups; no overflow at 1440 or 390 on /brain and /brain/agents.
+Prompt 7 — Teams
+Build /teams as a directory of departments and industries. Unique layouts for: /teams/project-management, /teams/software, /teams/operations, /teams/it-pmo, /teams/marketing, /teams/human-resources, /teams/sales, /teams/design.
+
+Shared TeamPage layout for: /teams/startup, /teams/non-profit, /teams/health, /teams/education, /teams/higher-education, /teams/creative-agencies, /teams/construction, /teams/website-management, /teams/personal, /teams/remote-work.
+
+Each page names the workflows that team runs, three product links into /features, and a CTA to /signup. Original copy. Stay on port 47219.
+
+LOOP: Mark prompt 7 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: /teams and every team path above return 200; no overflow at 1440 or 390 on /teams and /teams/marketing.
+Prompt 8 — Companies, industries, AI solutions
+Add these routes with original copy:
+
+/plans/enterprise — security, admin controls, support, and a contact-sales CTA to /contact/contact-sales. This is a marketing page, not the logged-in admin.
+/companies/small-business-suite
+/industries — index linking to healthcare, education, agencies, construction, plus /industries/retail and /industries/government.
+/ai-solutions/certified-agents plus project-execution, campaign-execution, agile-execution, strategic-initiatives-execution.
+/solutions/process-miner
+
+Do not invent a backend for certified agents. The pages explain the offer and end at the sales form. Stay on port 47219.
+
+LOOP: Mark prompt 8 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: every route named above returns 200; the enterprise page links to /contact/contact-sales; no overflow at 1440 or 390 on /plans/enterprise and /industries.
+Prompt 9 — Integrations
+Build /integrations as a filterable directory (search box, category chips: Development, Storage, Communication, Time, Automation). Seed 24 original integration entries in lib/integrations.ts: slack, github, gitlab, bitbucket, google-drive, onedrive, dropbox, box, outlook, zoom, microsoft-teams, zendesk, intercom, zapier, make, webhooks, sentry, hubspot, google-calendar, harvest, toggl, everhour, unito, front.
+
+/integrations/[slug] explains what syncs, what a person can do, and links to /features/automations. No official product logos; use a colored monogram. Filtering has an empty state. Stay on port 47219.
+
+LOOP: Mark prompt 9 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: /integrations and all 24 slugs return 200; search with no matches shows the empty state; no overflow at 1440 or 390.
+Prompt 10 — Comparisons
+Build /compare as an index and /compare/[...slug] for: asana-vs-clickup, monday-vs-clickup, notion-vs-clickup, jira-vs-clickup, slack-vs-clickup, smartsheet-vs-clickup, wrike-vs-clickup, airtable-vs-clickup, trello-vs-clickup, todoist-vs-clickup, basecamp-vs-clickup, teamwork-vs-clickup, google-workspace-vs-clickup, microsoft-project-vs-clickup, motion-vs-clickup, sunsama-vs-clickup, akiflow-vs-clickup, lark-vs-clickup, glean-vs-clickup, coda-alternative, asana-vs-trello, asana-vs-jira, asana-vs-todoist, vs/microsoft-teams, vs/servicenow-customer-service-management, vs/salesforce-sales-cloud.
+
+Original comparison table with columns: capability, Northstar, other product. Use publicly known product names only as nominative references. Do not paste another company’s marketing copy or pricing. Unknown cells say “Check the vendor”. Include a short methodology note. Stay on port 47219.
+
+LOOP: Mark prompt 10 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: /compare and every slug above return 200; each table has three columns; no overflow at 1440 or 390 on /compare and one detail page.
+Prompt 11 — Templates
+Build /templates with category filters and search. Seed 12 original templates in lib/templates.ts: agile sprint, campaign, meeting notes, agency retainer, content calendar, hiring pipeline, bug intake, event plan, personal tasks, construction RFI, student group project, OKR review.
+
+/templates/[slug] shows who it is for, the lists and fields inside it, and a button to /signup. This is a catalog sample, not thousands of template URLs. Empty search state required. Stay on port 47219.
+
+LOOP: Mark prompt 11 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: /templates and all 12 slugs return 200; an unmatched search shows the empty state; no overflow at 1440 or 390.
+Prompt 12 — Blog, customers, videos, webinars, guides
+Add resource catalogs. Original writing only. A few sample entries each, plus a working index, category filter, and detail page.
+
+/blog and /blog/[slug] — 8 short original posts.
+/customers and /customers/[slug] — 6 fictional customer stories. Do not use real ClickUp customer names, logos, or quotes.
+/videos and /videos/[slug] — 8 lesson pages with a transcript summary.
+/webinars and /webinars/[slug] — 4 sessions with a registration form that only shows a success state.
+/resources/guides and /resources/guides/[slug] — 6 guides.
+
+Card grids collapse cleanly at 390px. Stay on port 47219.
+
+LOOP: Mark prompt 12 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: every index and every sample detail returns 200; customer stories are fictional; no overflow at 1440 or 390 on /blog and /customers.
+Prompt 13 — Company and trust
+Add original company pages:
+
+/about, /careers (department filter and /careers/[slug] with 4 sample roles), /press, /brand (wordmark rules for “Northstar”), /research (3 original briefs), /reviews (fictional quotes), /events (4 sample events), /partners, /partners/affiliates, /security.
+
+Do not claim SOC 2, ISO, GDPR, or HIPAA compliance. Describe security habits in plain language. Stay on port 47219.
+
+LOOP: Mark prompt 13 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: every route named above returns 200, including four /careers/[slug] pages; /security does not show certification badges; no overflow at 1440 or 390 on /about and /careers.
+Prompt 14 — Download, import, community, services
+Add these pages with original copy:
+
+/download — four platform cards (macOS, Windows, iOS, Android). The apps are not shipped yet; the primary action is /signup on the web.
+/import — sources a future importer would accept, and a waitlist form with a success state.
+/community — links to /blog, /webinars, and /events. No fake social feeds.
+/professional-services and /support-services — descriptions that route to /contact/contact-sales.
+
+No auth flows. Stay on port 47219.
+
+LOOP: Mark prompt 14 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: /download, /import, /community, /professional-services, and /support-services return 200; the import form shows a success state; no overflow at 1440 or 390.
+Prompt 15 — Legal drafts
+Add /legal/terms, /legal/privacy, and /legal/cookies. Write short original placeholders that say they are drafts for this Northstar demo and are not a substitute for counsel. Do not reproduce any other company’s terms, privacy policy, or cookie text. Link them from the footer. Keep each page readable on a phone. Stay on port 47219.
+
+LOOP: Mark prompt 15 in progress on /build-progress. Repeat until all pass, then mark it done and exit. Checks: the three legal routes return 200; the footer links to them; each page is original draft text; no overflow at 390.
+Prompt 16 — Audit every page
+Audit every internal href in the header, footer, and data files. Each must return 200 on http://127.0.0.1:47219, not a placeholder and not a 404. /login and /signup are allowed to 404 in this repo because they live in the other app. Add sitemap.ts for the public routes.
+
+LOOP: Mark prompt 16 in progress on /build-progress. Build the full route list, request every URL, and record failures on the progress page. Fix and request again. Exit only when the failure list is empty, typecheck passes, and these pages have no horizontal overflow at 1440 and 390: /, /pricing, /features/tasks, /brain, /teams/marketing, /integrations, /compare, /templates, /blog. Then mark prompt 16 done. Do not change port and do not stop other servers.
+Prompt 17 — Merge later, inside Clickup_Backend
+Merge only the marketing app into the Next.js backend repo. Copy app routes other than login and signup, plus components, lib, and public marketing assets. Keep the backend’s app/(auth), app/(dashboard), app/api, supabase, and tests.
+
+Replace the backend’s app/page.tsx redirect to /login with the marketing home. Leave /login and /signup exactly as they are. Confirm middleware still treats workspace and task routes as protected and does not redirect /pricing, /features, /brain, or /blog to login.
+
+Marketing colors go under a marketing namespace if they collide with the app shell tokens. The marketing dev server still uses port 47219, not 3000. Run typecheck and the backend unit tests. Do not rewrite auth.
+
+LOOP: Mark prompt 17 in progress. Repeat until all pass, then mark it done and exit. Checks: / is the marketing home; /login and /signup are unchanged; /pricing is public; a protected workspace path still redirects to /login when logged out; backend unit tests pass. The side-screen progress page still loads on port 47219.
